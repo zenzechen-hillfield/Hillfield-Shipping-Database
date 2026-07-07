@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Database
+shipments.db
+
+# Uploads
+uploads/
+
+# Gmail credentials
+credentials.json
+token.json
+
+# VS Code
+.vscode/
+
+# Node
+frontend/node_modules/
+frontend/.next/
+
+# OS
+.DS_Store
+Thumbs.db
