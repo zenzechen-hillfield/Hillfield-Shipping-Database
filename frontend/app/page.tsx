@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:8000"
+
 type Shipment = {
   id: string;
   mawb: string;
@@ -20,7 +24,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
 
   async function loadShipments() {
-    const res = await fetch("http://localhost:8000/shipments");
+    const res = await fetch(`${API_URL}/shipments`);
     const data = await res.json();
     setShipments(data);
   }
@@ -29,15 +33,15 @@ export default function Home() {
     try {
       setLoading(true);
 
-      await fetch("http://localhost:8000/check-gmail-all", {
+      await fetch(`${API_URL}/check-gmail-all`, {
         method: "POST",
       });
 
-      await fetch("http://localhost:8000/check-gmail-departures", {
+      await fetch(`${API_URL}/check-gmail-departures`, {
         method: "POST",
       });
 
-      await fetch("http://localhost:8000/check-gmail-customs", {
+      await fetch(`${API_URL}/check-gmail-customs`, {
         method: "POST",
       });
 

@@ -1,3 +1,7 @@
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:8000";
+
 type Props = {
   params: {
     mawb: string;
@@ -6,7 +10,7 @@ type Props = {
 
 async function getShipment(mawb: string) {
   const res = await fetch(
-    `http://127.0.0.1:8000/shipments/mawb/${mawb}`,
+    `${API_URL}/shipments/mawb/${mawb}`,
     {
       cache: "no-store",
     }
